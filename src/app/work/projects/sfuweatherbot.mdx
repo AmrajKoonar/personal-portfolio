@@ -1,7 +1,7 @@
 ---
-title: "SFU StormSage (IN PROGRESS)"
+title: "SFU Weather Bot"
 publishedAt: "2025-05-01"
-summary: "A Python-powered Twitter bot that posts real-time weather alerts, road conditions, parking updates, and live webcam screenshots for SFU Burnaby campus."
+summary: "A Python-powered Twitter/X bot that monitors SFU Burnaby road conditions and webcam images, then posts updates only when meaningful weather or visual conditions change."
 images:
   - "/images/projects/project-01/sfu_weather_bot_home.JPG"
   - "/images/projects/project-01/sfu_weather_bot_tweet.JPG"
@@ -13,49 +13,54 @@ team:
     linkedIn: "https://www.linkedin.com/in/amraj-koonar/"
   - name: "Amar Koonar"
     role: "Backend Developer"
-    avatar: "/images/pfp/pfp_amraj(2).jpg"
-    linkedIn: ""
+    avatar: ""
+    linkedIn: "https://www.linkedin.com/in/amar-koonar-36a186365/"
 link: "https://x.com/sfulivewebcams"
-tags: ["Python", "Web Scraping", "Twitter API", "BeautifulSoup", "Tweepy", "Automation"]
+tags: ["Python", "Web Scraping", "Twitter API", "BeautifulSoup", "Tweepy", "Automation", "Computer Vision", "OpenCV", "AI Vision"]
 ---
 
 ## Overview
 
-Built a Python-powered Twitter bot that delivers real-time weather alerts, road conditions, parking updates, and live webcam screenshots for SFU Burnaby campus.
+Built a Python-powered Twitter/X bot that monitors SFU Burnaby weather, road conditions, and live webcam images, then posts updates only when meaningful conditions change.
 
-**Live link:** [SFU StormSage](https://x.com/sfulivewebcams)
+**Live link:** [SFU Weather Bot](https://x.com/sfulivewebcams)
 
 ## Key Features
 
-- **Real-Time Weather Alerts**: Posted live updates about weather, road conditions, and parking lot status at SFU Burnaby campus
-- **Live Webcam Integration**: Included webcam screenshots with updates to provide better visual awareness of current campus conditions
-- **Web Scraping**: Used BeautifulSoup to extract live text and image data from the SFU Road Conditions page
-- **Twitter/X Automation**: Integrated Tweepy with the Twitter API to automatically publish updates
-- **Campus-Focused Alerts**: Designed the bot specifically to help SFU students and staff stay informed about changing campus conditions
-- **Auto-Updating System**: Built automated logic to continuously fetch new data and post updates when conditions change
+- **Condition-Based Posting**: Reworked the bot so it no longer posts every 30 minutes unless a meaningful condition change is detected
+- **Live Webcam Integration**: Downloads webcam screenshots from multiple SFU Burnaby camera angles for visual condition tracking
+- **Image Comparison System**: Compares current webcam images against previous images using computer vision to detect possible visual changes
+- **Optional AI Judgement**: Uses AI vision judgement after image comparison flags a possible change to decide if the change is weather or road related
+- **Web Scraping**: Uses BeautifulSoup to extract official SFU road condition text from the SFU Road Conditions page
+- **Twitter/X Automation**: Integrates Tweepy with the Twitter/X API to publish alerts and webcam updates
+- **Safe Testing Mode**: Includes dry-run support to test scraping, image comparison, and tweet logic without posting real tweets
+- **Secure Configuration**: Uses environment variables for API keys and tokens instead of hardcoded credentials
 
 ## Technologies Used
 
-- **Python**: For scripting the bot, scraping data, and automating update logic
+- **Python**: For scripting the bot, scraping data, comparing images, and automating update logic
 - **BeautifulSoup**: For parsing and extracting information from the SFU Road Conditions page
-- **Requests**: For fetching live webpage data and image resources
-- **Tweepy**: For integrating with the Twitter API and posting automated updates
-- **Twitter/X API**: For publishing weather alerts and webcam updates to the live bot account
-- **Web Scraping**: For collecting structured and unstructured road condition data
-- **Environment Variables**: For securely managing API keys and access tokens
+- **Requests**: For fetching live webpage data and webcam image resources
+- **OpenCV / scikit-image**: For comparing current and previous webcam images using visual similarity checks
+- **AI Vision**: For optional final judgement on whether flagged image changes are weather or road related
+- **Tweepy**: For integrating with the Twitter/X API and posting automated updates
+- **Twitter/X API**: For publishing condition alerts and webcam updates to the live bot account
+- **python-dotenv**: For loading API keys and configuration values from environment variables
 
 ## Development Process
 
-The project focused on building an automated information bot to keep the SFU community updated about live weather and campus access conditions. The development process included:
+The project focused on improving a basic scheduled weather bot into a smarter alert system that avoids unnecessary posting. The development process included:
 
 - Researching SFU road condition and webcam data sources
-- Building Python scraping logic to collect text updates and webcam image data
-- Parsing live road, weather, and parking information from the SFU Security Road Conditions page
-- Integrating Tweepy with the Twitter API to automate posting
-- Creating a secure environment variable setup for Twitter API credentials
-- Designing update logic so the bot could fetch new data and publish alerts as conditions evolved
-- Testing the bot locally to verify scraping, image handling, and Twitter posting functionality
+- Building Python scraping logic to collect official SFU text updates and webcam image data
+- Downloading live webcam images from multiple SFU Burnaby camera angles
+- Adding an image comparison layer to compare each webcam against its previous version
+- Adding optional AI vision judgement to confirm whether detected image changes are meaningful
+- Refactoring the tweet decision logic so the bot only posts when official text changes or visual conditions meaningfully change
+- Updating tweet captions to include the actual SFU update, weather information, and current time
+- Adding dry-run mode for safe local testing without posting real tweets
+- Moving API keys and tokens into environment variables for safer configuration
 
 ## Outcome
 
-SFU StormSage provides SFU students and staff with a convenient way to receive live Burnaby campus weather, road, parking, and webcam updates through Twitter/X. The project demonstrates experience with Python automation, web scraping, API integration, live data processing, and practical campus-focused software development.
+SFU Weather Bot provides SFU students and staff with a smarter way to receive Burnaby campus weather, road, and webcam updates through Twitter/X. The updated system reduces tweet spam by using official SFU text updates, image comparison, and optional AI judgement to decide when conditions have meaningfully changed. The project demonstrates experience with Python automation, web scraping, API integration, computer vision, AI-assisted decision making, and practical campus-focused software development.
