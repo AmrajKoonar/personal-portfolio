@@ -20,10 +20,11 @@ export async function generateMetadata() {
 
 export default function Home() {
   const topProjectImages = [
+    "/images/projects/project-01/tailblazer_hero.JPG",
     "/images/projects/project-01/Food_connect.JPG",
     "/images/projects/project-01/sportoquiz.JPG",
     "/images/projects/project-01/deep_phishing.JPG",
-    "/images/projects/project-01/sfu_market_place.JPG"
+    "/images/projects/project-01/reaction_rush.JPG"
   ];
 
   return (
