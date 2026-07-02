@@ -1,7 +1,7 @@
 ---
-title: "TailBlazer (IN PROGRESS)"
+title: "TailBlazer"
 publishedAt: "2026-04-09"
-summary: "A client-side lost animal reporting web application built with React, TypeScript, maps, image uploads, and third-party APIs."
+summary: "A modern client-side lost animal reporting web application built with React, TypeScript, maps, image uploads, theming, sharing, and third-party APIs."
 images:
   - "/images/projects/project-01/tailblazer_hero.JPG"
   - "/images/projects/project-01/tailblazer_map.JPG"
@@ -15,12 +15,12 @@ team:
     avatar: "/images/pfp/pfp_amraj(2).jpg"
     linkedIn: "https://www.linkedin.com/in/amraj-koonar/"
 link: "https://github.com/AmrajKoonar/tailblazer"
-tags: ["React", "TypeScript", "Vite", "Leaflet", "JSONBin", "ImgBB", "OpenStreetMap"]
+tags: ["React", "TypeScript", "Vite", "Leaflet", "JSONBin", "ImgBB", "OpenStreetMap", "PWA"]
 ---
 
 ## Overview
 
-Built a fully client-side lost animal reporting web application where users can submit lost animal reports with photos, map locations, contact information, and status updates.
+Built a fully client-side lost animal reporting web application where users can submit lost animal reports with photos, map locations, contact information, status updates, sharing tools, printable flyers, and a polished responsive interface.
 
 ## Key Features
 
@@ -30,9 +30,16 @@ Built a fully client-side lost animal reporting web application where users can 
 - **Reverse Geocoding**: Integrated Nominatim and OpenStreetMap to convert selected coordinates into readable addresses
 - **Persistent Report Storage**: Used JSONBin to store reports as a shared JSON array across users
 - **Interactive Map View**: Displayed all lost animal reports as pins on a Leaflet map with clickable popups
-- **Browse and Filter System**: Built a report grid with filters for animal type and lost or found status
+- **Browse, Search, and Sort System**: Built a report grid with filters, search, sorting, result counts, and clear empty states
 - **Report Detail Page**: Created detailed report pages showing photos, descriptions, contact information, coordinates, date, and status
+- **Share Report**: Added sharing support so users can quickly share lost animal reports or copy the report link
+- **Printable Flyers**: Added print-friendly lost pet flyers generated from each report's details
 - **Mark as Found**: Added password-protected status updates so owners can mark their animal as found
+- **Form Autosave**: Added local draft saving so users do not lose unfinished report progress
+- **Light and Dark Mode**: Added theme switching with persistent user preference and polished theme-aware styling
+- **Mobile-First Design**: Improved layouts, navigation, forms, cards, maps, and touch interactions for mobile devices
+- **PWA Support**: Added installable app support with web app metadata for a more app-like experience
+- **GitHub Pages Deployment**: Configured deployment support for hosting the Vite app on GitHub Pages
 
 ## Technologies Used
 
@@ -45,20 +52,26 @@ Built a fully client-side lost animal reporting web application where users can 
 - **JSONBin**: For persistent report storage using a shared JSON data source
 - **ImgBB**: For image hosting and photo upload functionality
 - **Nominatim / OpenStreetMap**: For reverse geocoding selected map coordinates
+- **LocalStorage**: For theme persistence, draft autosave, and client-side user preferences
+- **GitHub Actions / GitHub Pages**: For automated static site deployment
 
 ## Development Process
 
-The project focused on creating a practical lost animal reporting system with a fully client-side architecture. The development process included:
+The project focused on creating a practical lost animal reporting system with a fully client-side architecture and a polished modern user experience. The development process included:
 
-- Designing a user flow for submitting, browsing, filtering, and resolving lost animal reports
-- Building reusable React and TypeScript components for forms, cards, maps, and report details
+- Designing a user flow for submitting, browsing, filtering, sharing, printing, and resolving lost animal reports
+- Building reusable React and TypeScript components for forms, cards, maps, navigation, report details, and UI states
 - Creating TypeScript interfaces to structure report data and improve code reliability
 - Integrating Leaflet maps for selecting and displaying lost animal locations
 - Connecting third-party APIs for image hosting, persistent storage, and reverse geocoding
 - Implementing client-side routing for home, submit, browse, and detail pages
 - Adding password-based report resolution so owners could mark animals as found
-- Testing edge cases such as missing fields, API limits, map interaction issues, and report status changes
+- Improving the browse experience with search, sorting, filters, result counts, and empty states
+- Adding share and print tools to make reports easier to distribute
+- Implementing form autosave, light and dark mode, responsive layouts, and mobile-friendly navigation
+- Setting up GitHub Pages deployment while keeping the app compatible with static hosting
+- Testing edge cases such as missing fields, API limits, map interaction issues, route refreshes, draft recovery, and report status changes
 
 ## Outcome
 
-TailBlazer successfully provides a client-side platform for reporting and tracking lost animals through photos, map locations, filtering, and persistent shared storage. The project demonstrates experience with React, TypeScript, third-party API integration, interactive maps, client-side routing, responsive UI design, and practical user-focused web application development.
+TailBlazer successfully provides a modern client-side platform for reporting and tracking lost animals through photos, map locations, filtering, sharing, printable flyers, autosaved forms, persistent shared storage, and responsive design. The project demonstrates experience with React, TypeScript, third-party API integration, interactive maps, client-side routing, localStorage, theming, mobile-first UI design, static deployment, and practical user-focused web application development.
