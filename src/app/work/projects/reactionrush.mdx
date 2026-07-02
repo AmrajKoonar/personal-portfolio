@@ -1,9 +1,16 @@
 ---
 title: "Reaction Rush"
 publishedAt: "2026-04-05"
-summary: "A multiplayer reaction game built with Python sockets using a TCP client-server architecture and newline-delimited JSON protocol."
+summary: "A multiplayer reaction game built with Python TCP sockets, a custom JSON protocol, multiple rooms, game modes, bots, practice mode, latency handling, SQLite stats, and a modern Tkinter desktop client."
 images:
-  - "/images/projects/project-01/reaction_rush.JPG"
+  - "/images/projects/project-01/reaction_rush_homepage.JPG"
+  - "/images/projects/project-01/reaction_rush_join.JPG"
+  - "/images/projects/project-01/reaction_rush_lobby.JPG"
+  - "/images/projects/project-01/reaction_rush_green.JPG"
+  - "/images/projects/project-01/reaction_rush_yellow.JPG"
+  - "/images/projects/project-01/reaction_rush_red.JPG"
+  - "/images/projects/project-01/reaction_rush_finish.JPG"
+  - "/images/projects/project-01/reaction_rush_create_game.JPG"
 team:
   - name: "Amraj Koonar"
     role: "Backend Developer"
@@ -14,25 +21,33 @@ team:
     avatar: ""
     linkedIn: ""
 link: "https://github.com/AmrajKoonar/CMPT371_A3_Reaction_Rush"
-tags: ["Python", "Socket Programming", "TCP", "Networking", "Tkinter", "JSON"]
+tags: ["Python", "Socket Programming", "TCP", "Networking", "Tkinter", "JSON", "SQLite", "Pytest", "Docker"]
 ---
 
 ## Overview
 
-Built a multiplayer reaction game using Python's Socket API with TCP. The project uses a client-server architecture where one server manages the game session and multiple clients connect to the same lobby.
+Built a multiplayer reaction game using Python's Socket API with TCP. The project uses a client-server architecture where one server can manage multiple game rooms, connected players, server-side bots, live gameplay state, rematches, persistence, and real-time leaderboard updates.
+
+The original version was a simple one-lobby reaction game built for CMPT 371. I later upgraded it into Reaction Rush v2 with multiple rooms, five game modes, bot players, offline practice mode, latency compensation, reconnect support, SQLite statistics, a modern themed Tkinter UI, tests, CI, and Docker support while keeping the original v1 run commands backward compatible.
 
 **Video demo:** [Reaction Rush](https://www.youtube.com/watch?v=2MjNeODf68w)
 
 ## Key Features
 
-- **TCP Client-Server Architecture**: Built a networked multiplayer game where clients communicate with a central game server
-- **Multiplayer Lobby System**: Created a lobby where players can join with an access code, enter a player name, and mark themselves as ready
-- **Reaction-Based Gameplay**: Implemented a 5-round reaction game where players wait for the screen to turn green before clicking
-- **False Start Detection**: Added early-click detection and penalties for players who click before the round begins
-- **Score Calculation**: Developed server-side scoring logic based on reaction time, penalties, and round results
-- **Leaderboard Updates**: Sent live leaderboard updates to all connected players after each round
-- **Newline-Delimited JSON Protocol**: Designed a simple application-layer protocol for reliable message exchange over TCP
-- **Tkinter GUI Client**: Built a desktop client interface for connecting to the server and playing the game
+- **TCP Client-Server Architecture:** Built a real-time multiplayer game where clients communicate with a central Python TCP server
+- **Custom JSON Protocol:** Designed a newline-delimited JSON protocol with message validation, defensive parsing, maximum message size checks, and backward compatibility with the original v1 message format
+- **Multiple Room System:** Added support for creating private rooms with short room codes, joining rooms by code, and preserving the original default access-code lobby
+- **Modern Tkinter GUI Client:** Redesigned the desktop client with a landing screen, join screen, create room screen, lobby, game screen, results screen, game over podium, practice mode, settings, and dark/light themes
+- **Five Game Modes:** Implemented Classic, Sudden Death, Elimination, Consistency, and Chaos modes with separate scoring and win conditions
+- **Server-Side Bots:** Added Beginner, Average, Pro, and Risky bots that can join lobbies, ready up, react during rounds, false start, and appear on the leaderboard
+- **Offline Practice Mode:** Created a single-player practice trainer that works without a server and tracks fastest reaction, slowest reaction, average reaction, attempts, false starts, and consistency
+- **Rematch Flow:** Added replay support so players can start a new match from the same lobby without restarting the server or reconnecting clients
+- **Latency Compensation:** Implemented ping/pong heartbeat messages, per-player RTT tracking, bounded latency adjustment, and raw versus adjusted reaction time storage
+- **Reconnect Support:** Added session tokens so disconnected players can reconnect to an active room when possible
+- **SQLite Persistence:** Stored match history, round results, player stats, practice results, and personal bests using the standard-library SQLite module
+- **Structured Logging:** Added server logs for room creation, joins, ready states, round events, clicks, false starts, disconnects, reconnects, game over events, and errors
+- **Testing and CI:** Added a pytest test suite for game logic, protocol parsing, rooms, persistence, and basic integration, with GitHub Actions for automated checks
+- **Dockerized Server:** Added Docker support for running the headless server while keeping the desktop Tkinter client separate
 
 ## Technologies Used
 
@@ -41,22 +56,34 @@ Built a multiplayer reaction game using Python's Socket API with TCP. The projec
 - **TCP**: For reliable client-server data transmission
 - **JSON**: For structured message exchange between the server and clients
 - **Tkinter**: For building the graphical client interface
+- **Docker:** For packaging and running the server in a containerized environment
+- **SQLite:** For storing persistent match history, round results, practice stats, and personal bests
+- **Pytest:** For testing scoring logic, protocol behavior, room state, persistence, and integration flows
 - **Threading**: For handling multiple clients and concurrent game communication
-- **Custom Protocol**: For lobby updates, ready messages, round events, click messages, scores, and game over messages
+- **Custom Protocol**: For room creation, joins, ready messages, round events, fake signals, clicks, latency updates, bot events, rematches, reconnects, scores, and game over messages
 
 ## Development Process
 
-The project involved designing and implementing a multiplayer networking application from the ground up. The development process included:
+The project started as a multiplayer socket programming assignment focused on demonstrating TCP communication, lobby flow, round timing, false start detection, and live leaderboard updates. After the original version was completed, I refactored and expanded the project into a more complete multiplayer game platform. The development process included:
 
-- Designing a client-server architecture for a real-time multiplayer reaction game
-- Implementing TCP socket communication between multiple clients and a central server
-- Creating a custom newline-delimited JSON protocol to separate and process complete TCP messages
-- Building lobby logic for player joins, access code validation, ready states, and game start conditions
-- Developing server-side round timing, false start checks, score calculation, and winner selection
-- Creating a Tkinter-based client interface for joining games and responding during gameplay
-- Handling important networking edge cases such as disconnects, server shutdowns, and invalid join attempts
-- Testing the game locally with multiple clients connected to the same server session
+- Designing a scalable client-server architecture around rooms, player sessions, and per-room game state
+- Refactoring the original server into a cleaner state machine with lobby, countdown, active round, scoring, game over, and rematch states
+- Preserving the original v1 run commands while moving the main implementation into a cleaner package structure
+- Implementing a room manager so multiple independent matches can run on the same server
+- Creating a modern Tkinter client with separate screens for landing, joining, creating rooms, lobby management, gameplay, results, game over, practice mode, and settings
+- Building five game modes with different scoring and win conditions
+- Adding server-side bots with different reaction ranges and false-start behavior to make the game easier to demo and test
+- Creating an offline practice mode so users can play and track reaction stats without connecting to a server
+- Improving networking reliability with heartbeat messages, latency estimates, disconnect handling, and reconnect support
+- Adding bounded latency compensation so slower connections are less disadvantaged while keeping the server authoritative
+- Designing SQLite tables for players, matches, participants, round results, practice results, and personal bests
+- Adding structured logging and CLI options for server configuration, database path, game mode, player limits, logging, and latency settings
+- Writing pytest tests for game logic, protocol parsing, room behavior, persistence, and basic server-client integration
+- Adding GitHub Actions and Docker support to make the project easier to test, run, and maintain
+- Updating the README with architecture diagrams, game mode explanations, protocol details, setup instructions, testing commands, Docker commands, and known limitations
 
 ## Outcome
 
-Reaction Rush successfully demonstrates a multiplayer TCP socket programming application with structured client-server communication, real-time gameplay, and reliable message handling. The project strengthened practical understanding of networking concepts, custom application-layer protocols, concurrency, GUI development, and the challenges of building interactive networked applications.
+Reaction Rush v2 became a much more complete multiplayer networking project while keeping the original assignment functionality intact. It now demonstrates raw TCP socket programming, custom application-layer protocol design, concurrent server architecture, room-based multiplayer state management, GUI development, bot simulation, latency-aware scoring, reconnect handling, persistent storage, automated testing, and deployment preparation.
+
+The project strengthened my practical understanding of networking, concurrency, protocol design, state machines, desktop UI design, persistence, and the engineering challenges involved in building interactive real-time multiplayer applications.
