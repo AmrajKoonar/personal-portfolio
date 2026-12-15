@@ -1,4 +1,4 @@
-```
+
 # Sample workflow for building and deploying a Next.js site to GitHub Pages
 # Next.js site located in the 'frontend' directory
 #
@@ -91,4 +91,3 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
-```
