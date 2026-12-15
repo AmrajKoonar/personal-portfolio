@@ -1,5 +1,5 @@
 // IMPORTANT: Replace with your own domain address - it's used for SEO in meta tags and schema
-const baseURL = "https://amraj-koonar.vercel.app";
+const baseURL = process.env.NEXT_PUBLIC_SITE_URL || "https://amraj-koonar.vercel.app";
 
 const routes = {
   "/": true,

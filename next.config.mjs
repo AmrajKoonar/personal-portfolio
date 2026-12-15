@@ -7,6 +7,11 @@ const withMDX = mdx({
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  ...(process.env.GITHUB_PAGES === "true" && {
+    output: "export",
+    basePath: process.env.PAGES_BASE_PATH || "",
+    images: { unoptimized: true },
+  }),
   pageExtensions: ["ts", "tsx", "md", "mdx"],
   transpilePackages: ["next-mdx-remote"],
   sassOptions: {
