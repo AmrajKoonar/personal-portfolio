@@ -1,6 +1,7 @@
 "use client";
 
 import { Flex, RevealFx, Scroller, SmartImage } from ".";
+import { assetPath } from "../assetPath";
 import { useEffect, useState, useRef } from "react";
 
 interface Image {
@@ -12,7 +13,6 @@ interface CarouselProps extends React.ComponentProps<typeof Flex> {
   images: Image[];
   indicator?: "line" | "thumbnail";
   aspectRatio?: string;
-  sizes?: string;
   revealedByDefault?: boolean;
 }
 
@@ -20,7 +20,6 @@ const Carousel: React.FC<CarouselProps> = ({
   images = [],
   indicator = "line",
   aspectRatio = "16 / 9",
-  sizes,
   revealedByDefault = false,
   ...rest
 }) => {
@@ -33,7 +32,7 @@ const Carousel: React.FC<CarouselProps> = ({
   const preloadNextImage = (nextIndex: number) => {
     if (nextIndex >= 0 && nextIndex < images.length) {
       nextImageRef.current = new Image();
-      nextImageRef.current.src = images[nextIndex].src;
+      nextImageRef.current.src = assetPath(images[nextIndex].src);
     }
   };
 
@@ -88,7 +87,6 @@ const Carousel: React.FC<CarouselProps> = ({
         speed="fast"
       >
         <SmartImage
-          sizes={sizes}
           priority
           radius="l"
           border="neutral-alpha-weak"
@@ -142,7 +140,6 @@ const Carousel: React.FC<CarouselProps> = ({
                   <SmartImage
                     alt={image.alt}
                     aspectRatio="1 / 1"
-                    sizes="120px"
                     src={image.src}
                     cursor="interactive"
                     radius="m"

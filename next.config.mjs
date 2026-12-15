@@ -10,7 +10,7 @@ const nextConfig = {
   ...(process.env.GITHUB_PAGES === "true" && {
     output: "export",
     basePath: process.env.PAGES_BASE_PATH || "",
-    images: { unoptimized: true },
+    env: { NEXT_PUBLIC_ASSET_BASE: process.env.PAGES_BASE_PATH || "" },
   }),
   pageExtensions: ["ts", "tsx", "md", "mdx"],
   transpilePackages: ["next-mdx-remote"],

@@ -285,7 +285,7 @@ const gallery = {
     email: person.email,
     linkedin: "https://www.linkedin.com/in/amraj-koonar/",
     github: "https://github.com/AmrajKoonar",
-    resume: "/resume/Amraj_Koonar_Resume.pdf/", // Placeholder for resume link
+    resume: "/resume/Amraj_Koonar_Resume.pdf",
   },
   images: [],
 };

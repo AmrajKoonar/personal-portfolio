@@ -18,14 +18,6 @@ interface AvatarProps extends React.ComponentProps<typeof Flex> {
   className?: string;
 }
 
-const sizeMapping: Record<"xs" | "s" | "m" | "l" | "xl", number> = {
-  xs: 20,
-  s: 24,
-  m: 32,
-  l: 48,
-  xl: 160,
-};
-
 const statusIndicatorSizeMapping: Record<"xs" | "s" | "m" | "l" | "xl", "s" | "m" | "l"> = {
   xs: "s",
   s: "s",
@@ -91,7 +83,6 @@ const Avatar = forwardRef<HTMLDivElement, AvatarProps>(
             src={src}
             fill
             alt="Avatar"
-            sizes={typeof size === "string" ? `${sizeMapping[size]}px` : `${size * 16}px`}
             className={styles.image}
           />
         );

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { CSSProperties, useState, useRef, useEffect } from "react";
-import Image from "next/image";
+import { assetPath } from "../assetPath";
 
 import { Flex, Skeleton } from ".";
 
@@ -13,8 +13,6 @@ export interface SmartImageProps extends React.ComponentProps<typeof Flex> {
   objectFit?: CSSProperties["objectFit"];
   enlarge?: boolean;
   src: string;
-  unoptimized?: boolean;
-  sizes?: string;
   priority?: boolean;
 }
 
@@ -26,9 +24,8 @@ const SmartImage: React.FC<SmartImageProps> = ({
   objectFit = "cover",
   enlarge = false,
   src,
-  unoptimized = false,
   priority,
-  sizes = "100vw",
+  style,
   ...rest
 }) => {
   const [isEnlarged, setIsEnlarged] = useState(false);
@@ -109,6 +106,7 @@ const SmartImage: React.FC<SmartImageProps> = ({
       : "";
   };
 
+  const mediaSrc = assetPath(src);
   const isVideo = src?.endsWith(".mp4");
   const isYouTube = isYouTubeVideo(src);
 
@@ -127,6 +125,7 @@ const SmartImage: React.FC<SmartImageProps> = ({
           aspectRatio,
           borderRadius: isEnlarged ? "0" : undefined,
           ...calculateTransform(),
+          ...style,
         }}
         onClick={handleClick}
         {...rest}
@@ -134,7 +133,7 @@ const SmartImage: React.FC<SmartImageProps> = ({
         {isLoading && <Skeleton shape="block" />}
         {!isLoading && isVideo && (
           <video
-            src={src}
+            src={mediaSrc}
             autoPlay
             loop
             muted
@@ -160,15 +159,17 @@ const SmartImage: React.FC<SmartImageProps> = ({
           />
         )}
         {!isLoading && !isVideo && !isYouTube && (
-          <Image
-            src={src}
+          <img
+            src={mediaSrc}
             alt={alt}
-            priority={priority}
-            sizes={sizes}
-            unoptimized={unoptimized}
-            fill
+            loading={priority ? "eager" : "lazy"}
+            fetchPriority={priority ? "high" : "auto"}
             style={{
-              objectFit: objectFit,
+              position: "absolute",
+              inset: 0,
+              width: "100%",
+              height: "100%",
+              objectFit,
             }}
           />
         )}
@@ -203,7 +204,7 @@ const SmartImage: React.FC<SmartImageProps> = ({
           >
             {isVideo ? (
               <video
-                src={src}
+                src={mediaSrc}
                 autoPlay
                 loop
                 muted
@@ -215,13 +216,12 @@ const SmartImage: React.FC<SmartImageProps> = ({
                 }}
               />
             ) : (
-              <Image
-                src={src}
+              <img
+                src={mediaSrc}
                 alt={alt}
-                fill
-                sizes="90vw"
-                unoptimized={unoptimized}
                 style={{
+                  width: "90vw",
+                  height: "100%",
                   objectFit: "contain",
                 }}
               />

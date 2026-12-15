@@ -24,7 +24,7 @@ export default function Home() {
     "/images/projects/project-01/Food_connect.JPG",
     "/images/projects/project-01/sportoquiz.JPG",
     "/images/projects/project-01/deep_phishing.JPG",
-    "/images/projects/project-01/reaction_rush.JPG"
+    "/images/projects/project-01/reaction_rush_homepage.JPG"
   ];
 
   return (
@@ -88,7 +88,6 @@ export default function Home() {
       <RevealFx translateY="16" delay={0.6}>
         <Column fillWidth gap="m">
           <Carousel
-            sizes="(max-width: 960px) 100vw, 960px"
             images={topProjectImages.map((image) => ({
               src: image,
               alt: "Top Projects",

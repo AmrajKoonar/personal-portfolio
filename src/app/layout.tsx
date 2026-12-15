@@ -2,6 +2,7 @@ import "@/once-ui/styles/index.scss";
 import "@/once-ui/tokens/index.scss";
 
 import classNames from "classnames";
+import { assetPath } from "@/once-ui/assetPath";
 
 import { Footer, Header, RouteGuard } from "@/components";
 import { baseURL, effects, style, font, home } from "@/app/resources";
@@ -18,9 +19,9 @@ export async function generateMetadata() {
     path: home.path,
     image: home.image,
     icons: {
-      icon: "/images/favicon.png",
-      shortcut: "/images/favicon.png",
-      apple: "/images/favicon.png",
+      icon: assetPath("/images/favicon.png"),
+      shortcut: assetPath("/images/favicon.png"),
+      apple: assetPath("/images/favicon.png"),
     },
   });
 

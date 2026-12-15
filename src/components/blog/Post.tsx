@@ -30,7 +30,6 @@ export default function Post({ post, thumbnail, direction }: PostProps) {
                     <SmartImage
                         priority
                         className={styles.image}
-                        sizes="(max-width: 768px) 100vw, 640px"
                         border="neutral-alpha-weak"
                         cursor="interactive"
                         radius="l"

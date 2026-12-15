@@ -6,6 +6,7 @@ import classNames from "classnames";
 import styles from "./Logo.module.scss";
 import { SpacingToken } from "../types";
 import { Flex } from ".";
+import { assetPath } from "../assetPath";
 
 const sizeMap: Record<string, SpacingToken> = {
   xs: "20",
@@ -63,7 +64,7 @@ const Logo: React.FC<LogoProps> = ({
             width: "auto",
           }}
           alt="Trademark"
-          src={iconSrc}
+          src={assetPath(iconSrc)}
         />
       )}
       {wordmark && !wordmarkSrc && (
@@ -82,7 +83,7 @@ const Logo: React.FC<LogoProps> = ({
             width: "auto",
           }}
           alt="Trademark"
-          src={wordmarkSrc}
+          src={assetPath(wordmarkSrc)}
         />
       )}
     </>
