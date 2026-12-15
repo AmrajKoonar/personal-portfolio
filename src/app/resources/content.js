@@ -90,7 +90,7 @@ const about = {
     title: "Introduction",
     description: (
       <>
-        I am a third-year Computer Science student at Simon Fraser University passionate about web development, software development, front-end design, and full-stack applications. 
+        I am a fifth-year Computer Science student at Simon Fraser University passionate about web development, software development, front-end design, and full-stack applications. 
         I specialize in React, JavaScript, and Python, with experience in technologies such as Git, GitHub, and Visual Studio Code. 
         I enjoy building interactive and scalable web solutions.
           <p>
@@ -108,18 +108,23 @@ const about = {
     experiences: [
         {
         company: "Application Developer (Co-op)",
-        timeframe: "May. 2026 - Present",
-        role: "BC Pension Corporation",
+        timeframe: "May. 2026 - Dec. 2026",
+        role: "British Columbia Pension Corporation",
         achievements: [
           <>
-            Built and maintained Power Platform automation for a Github deployment approval app.
+            Proposed and built a full-stack SDLC deployment approval app using Vue, TypeScript, C#, and .NET.
           </>,
           <>
-            Developed in Power Automate REST endpoints, SharePoint data lookups, PAC CLI solution exports, and GitHub 
-            pull request workflows.
+            Designed a four-layer ASP.NET Core REST API using Clean Architecture and dependency injection.
           </>,
           <>
-            In progress
+            Implemented multi-stage deployment approval workflows with role-based approval logic in Vue and Pinia.
+          </>,
+          <>
+            Containerized Vue and ASP.NET Core using Docker for deployment to Azure Kubernetes Service.
+          </>,
+          <>
+            Developed RPA workflows using UiPath and C\#, wrote unit tests, and debugged automation code.
           </>,
         ],
         images: [
